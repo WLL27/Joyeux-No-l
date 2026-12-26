@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux Noël</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rojo-joyeux: #d62839;
+      --texto-mezcla: rgb(200, 200, 220); /* ~40% blanco, 30% verde, 30% azul */
+      --cielo-arriba: #060d1f;
+      --cielo-medio: #0e2244;
+      --cielo-horizonte: #1d3f6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 72px 28px 340px;
+      font-family: "Pacifico", cursive;
+      background: linear-gradient(
+        180deg,
+        var(--cielo-arriba) 0%,
+        var(--cielo-medio) 52%,
+        var(--cielo-horizonte) 100%
+      );
+    }
+
+    .escena-fondo {
+      position: absolute;
+      inset: 0;
+      width: 1000px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mensaje-navidad {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      width: 100%;
+      text-align: center;
+      font-size: 44px;
+      line-height: 7;
+      color: var(--texto-mezcla);
+      text-shadow:
+        0 2px 10px rgba(4, 10, 24, 0.9),
+        0 0 2px rgba(6, 13, 31, 0.95);
+    }
+
+    .titulo {
+      font-size: clamp(46px, 7.5vw, 84px);
+      line-height: 1.3;
+      color: var(--rojo-joyeux);
+      text-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(214, 40, 57, 0.35);
+      margin-bottom: 32px;
+    }
+
+    .mensaje-navidad p {
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <svg class="escena-fondo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="montanaLejana" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2a4c78" />
+        <stop offset="100%" stop-color="#172c4a" />
+      </linearGradient>
+      <linearGradient id="montanaFrente" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1d3a5e" />
+        <stop offset="100%" stop-color="#0d1d33" />
+      </linearGradient>
+    </defs>
+
+    <!-- Estrellas y nieve ambiental generadas por JS -->
+    <g id="estrellas"></g>
+    <g id="nieve-aire"></g>
+
+    <!-- Montañas lejanas con cumbre nevada -->
+    <path d="M0,690 L160,540 L330,645 L540,495 L760,635 L990,515 L1210,630 L1440,520 L1440,900 L0,900 Z" fill="url(#montanaLejana)" />
+    <path d="M118,579 L160,540 L205,568 L182,584 L160,572 L138,588 Z" fill="#eef6fb" opacity="0.9" />
+    <path d="M492,529 L540,495 L592,528 L565,542 L540,528 L514,545 Z" fill="#eef6fb" opacity="0.9" />
+    <path d="M944,539 L990,515 L1042,542 L1014,556 L990,542 L966,558 Z" fill="#eef6fb" opacity="0.88" />
+    <path d="M1168,540 L1210,510 L1260,542 L1232,556 L1210,540 L1188,556 Z" fill="#eef6fb" opacity="0.85" />
+
+    <!-- Cordillera principal donde se reparten las 15 casitas y 10 árboles -->
+    <path id="ladera-montana" d="M0,740 Q240,665 480,725 T980,680 T1440,730 L1440,900 L0,900 Z" fill="url(#montanaFrente)" />
+    <path d="M0,740 Q240,665 480,725 T980,680 T1440,730 L1440,752 Q980,702 480,748 T240,688 L0,762 Z" fill="#e6f0f7" opacity="0.82" />
+
+    <!-- Contenedores poblados por JS: 15 casitas y 10 árboles -->
+    <g id="arboles-montana"></g>
+    <g id="casitas-montana"></g>
+  </svg>
+
+  <main class="mensaje-navidad">
+    <h1 class="titulo">Joyeux Noël !</h1>
+
+    <p>
+      Que la magie de Noël apporte la joie, la paix et la sérénité dans vos cœurs.
+      En cette douce nuit illuminée de mille lumières, puissions-nous savourer le
+      bonheur d'être ensemble, de partager des instants précieux et de réchauffer nos
+      âmes de tendresse et de gratitude.
+    </p>
+    <p>
+      Que la chaleur de cette fête éclaire votre chemin pour toute l'année à venir,
+      et que chaque instant soit bercé d'amour, d'espoir et de merveilleux souvenirs.
+    </p>
+    <p>
+      Joyeux Noël et douces fêtes à vous et à tous ceux qui vous sont chers !
+    </p>
+  </main>
+
+  <script>
+    const NS = "http://www.w3.org/2000/svg";
+
+    function el(tag, attrs = {}) {
+      const node = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      return node;
+    }
+
+    // Altura aproximada de la ladera para anclar casas y pinos
+    function yMontana(x) {
+      const t = x / 1440;
+      const base = 705 + Math.sin(t * Math.PI * 3.1) * 28 + Math.cos(t * Math.PI * 1.4) * 18;
+      return Math.min(825, Math.max(665, base));
+    }
+
+    // Cielo estrellado
+    const gEstrellas = document.getElementById("estrellas");
+    for (let i = 0; i < 110; i++) {
+      const x = (i * 137.5) % 1440;
+      const y = ((i * 73.1) % 520) + 12;
+      const r = (i % 5 === 0) ? 2.1 : (i % 2 === 0 ? 1.3 : 0.8);
+      const op = 0.45 + ((i * 19) % 55) / 100;
+      gEstrellas.appendChild(el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r, fill: "#f4f9fc", opacity: op.toFixed(2) }));
+    }
+
+    // Copos suaves en el aire
+    const gNieve = document.getElementById("nieve-aire");
+    for (let i = 0; i < 65; i++) {
+      const x = ((i * 97.3) + 23) % 1440;
+      const y = ((i * 149.7) % 860) + 20;
+      const r = 1.4 + (i % 3) * 0.9;
+      gNieve.appendChild(el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r, fill: "#ffffff", opacity: "0.7" }));
+    }
+
+    // 10 árboles verdes con variación razonable de tamaño y distribución
+    const gArboles = document.getElementById("arboles-montana");
+    const posArboles = [65, 195, 345, 495, 640, 785, 925, 1085, 1245, 1375];
+    const escalasArbol = [0.92, 1.15, 0.85, 1.08, 0.95, 1.2, 0.88, 1.12, 0.98, 1.05];
+    const tonosVerde = ["#1a5c3a", "#1f6b43", "#154d30", "#23754a"];
+
+    posArboles.forEach((x, idx) => {
+      const y = yMontana(x) + 18;
+      const s = escalasArbol[idx];
+      const verde = tonosVerde[idx % tonosVerde.length];
+      const grupo = el("g", { transform: `translate(${x}, ${y}) scale(${s})` });
+
+      grupo.appendChild(el("rect", { x: -3, y: 0, width: 6, height: 10, fill: "#3b271c" }));
+      [[0, -34, 18, -8], [0, -52, 14, -26], [0, -68, 10, -44]].forEach(([cx, topY, halfW, botY]) => {
+        grupo.appendChild(el("polygon", {
+          points: `${cx},${topY} ${cx - halfW},${botY} ${cx + halfW},${botY}`,
+          fill: verde
+        }));
+        // Nieve sobre las ramas
+        grupo.appendChild(el("polygon", {
+          points: `${cx},${topY} ${cx - halfW * 0.65},${topY + 11} ${cx},${topY + 7} ${cx + halfW * 0.65},${topY + 11}`,
+          fill: "#eef6fb"
+        }));
+      });
+      gArboles.appendChild(grupo);
+    });
+
+    // 15 casitas con luces navideñas y nieve en el techo
+    const gCasitas = document.getElementById("casitas-montana");
+    const posCasitas = [
+      115, 255, 395, 540, 685, 830, 975, 1135, 1295,
+      160, 445, 735, 1030, 1200, 595
+    ];
+    const offsetsY = [
+      14, 28, 10, 24, 16, 30, 12, 26, 18,
+      58, 66, 56, 64, 52, 92
+    ];
+    const coloresLuces = ["#ffd166", "#ff595e", "#8ac926", "#90e0ef", "#fff3b0"];
+
+    posCasitas.forEach((x, i) => {
+      const y = yMontana(x) + offsetsY[i];
+      const escala = i >= 14 ? 0.92 : (i >= 9 ? 0.98 : 1.05);
+      const w = 26;
+      const h = 18;
+      const casa = el("g", { transform: `translate(${x}, ${y}) scale(${escala})` });
+
+      // Cuerpo de la casa
+      casa.appendChild(el("rect", { x: -w / 2, y: -h, width: w, height: h, rx: 1.5, fill: "#13263d" }));
+      // Tejado
+      casa.appendChild(el("polygon", {
+        points: `${-w / 2 - 3},${-h} 0,${-h - 13} ${w / 2 + 3},${-h}`,
+        fill: "#7c1d2b"
+      }));
+      // Nieve en el techo
+      casa.appendChild(el("polyline", {
+        points: `${-w / 2 - 3},${-h} 0,${-h - 13} ${w / 2 + 3},${-h}`,
+        fill: "none",
+        stroke: "#f2f8fc",
+        "stroke-width": "4.2",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round"
+      }));
+      // Ventanas iluminadas
+      casa.appendChild(el("rect", { x: -8, y: -11, width: 5, height: 5, fill: "#ffd166" }));
+      casa.appendChild(el("rect", { x: 3, y: -11, width: 5, height: 5, fill: "#ffe8a3" }));
+      // Guirnalda de luces navideñas bajo el alero
+      for (let l = -10; l <= 10; l += 5) {
+        const cLuz = coloresLuces[(i + Math.abs(l)) % coloresLuces.length];
+        casa.appendChild(el("circle", { cx: l, cy: -h + 2, r: 1.8, fill: cLuz }));
+      }
+      gCasitas.appendChild(casa);
+    });
+  </script>
+</body>
+</html>
